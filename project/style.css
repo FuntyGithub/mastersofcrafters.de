@@ -199,11 +199,8 @@ a.button {
 } 
 
 @keyframes slide {
-    0% {
+    from {
         width: 0px;
-    }
-    100% {
-        width: default;
     }
 }
 

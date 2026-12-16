@@ -324,7 +324,7 @@ li span {
 
     overflow: hidden;
     width: 50%;
-
+    text-decoration: none;
 }
 .seasonLogo {
     width: 33%;

@@ -1,76 +1,69 @@
-var project = "moc1";   // project id (default: moc1)
-var screenshotN = 1;    // screenshot slider start index (default: 1)
+let project = null;     // currently shown project (see ../assets/projects.js)
+let screenshotN = 1;    // screenshot slider index
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('screenshotRight').addEventListener('click', () => screenshot(1));
+    document.getElementById('screenshotLeft').addEventListener('click', () => screenshot(-1));
+
     checkHash();
     window.addEventListener('hashchange', checkHash);
 });
 
 function checkHash() {
-    // get project name from url
-    if (window.location.hash) {
-        hash = window.location.hash.substring(1);
-    } else window.location.href = '#'+projects[projects.length - 1].id;
+    // get project from url, fall back to the latest project
+    const id = window.location.hash.substring(1);
+    const found = projects.find(p => p.id === id);
+    if (!found) {
+        window.location.replace('#' + projects[projects.length - 1].id);
+        return; // hashchange fires again with a valid id
+    }
+    project = found;
 
-    // set Logo
-    document.getElementById('logoImg').src = `../assets/logos/${hash}.png`;
-
-    // define project
-    project = projects.find(project => project.id === hash);
-
-    // set title
+    // logo, title, download link
+    document.getElementById('logoImg').src = `../assets/logos/${project.id}.png`;
     document.getElementById('title').textContent = project.name;
-    
-    // set download link
+    document.title = `${project.name} – Masters of Crafters`;
     document.getElementById('downloadButton').href = project.download;
 
-    // set background image
-    let bgScreenshot = Math.floor(Math.random() * project.numScreenshots) + 1
-    document.getElementById('backgroundImage').style.backgroundImage = `url(../assets/screenshots/${hash}/${bgScreenshot}.webp)`;
+    // background image
+    const bgScreenshot = Math.floor(Math.random() * project.numScreenshots) + 1;
+    document.getElementById('backgroundImage').style.backgroundImage = `url(../assets/screenshots/${project.id}/${bgScreenshot}.webp)`;
 
-    // set screenshot
-    document.getElementById("screenshotRight").addEventListener('click', () => screenshot(1, project));
-    document.getElementById("screenshotLeft").addEventListener('click', () => screenshot(-1, project));
-    screenshot(0, project);
+    // screenshot slider (start at the first screenshot of the project)
+    screenshotN = 1;
+    screenshot(0);
 
-    // set duration
-    document.getElementById('startDate').textContent = new Date(project.startTimestamp * 1000).toLocaleDateString(undefined, {day: '2-digit', month: '2-digit', year: 'numeric'});
-    document.getElementById('endDate').textContent = new Date(project.endTimestamp * 1000).toLocaleDateString(undefined, {day: '2-digit', month: '2-digit', year: 'numeric'});
-    document.getElementById('duration').textContent = Math.floor((project.endTimestamp - project.startTimestamp) / 86400) + " days";
+    // duration
+    const dateFormat = { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Berlin' };
+    document.getElementById('startDate').textContent = new Date(project.startTimestamp * 1000).toLocaleDateString('de-DE', dateFormat);
+    document.getElementById('endDate').textContent = new Date(project.endTimestamp * 1000).toLocaleDateString('de-DE', dateFormat);
+    document.getElementById('duration').textContent = Math.round((project.endTimestamp - project.startTimestamp) / 86400) + ' Tage';
 
-    // set players
-        // set text
-    document.getElementById('totalPlayers').textContent = (project.accounts.players < 0 
-        ? (project.accounts.java + (project.accounts.bedrock < 0 ? 0 : project.accounts.bedrock)) 
-        : project.accounts.players)
-    document.getElementById('javaPlayers').textContent = project.accounts.java < 0 ? "Wurde nicht unterstützt" : project.accounts.java;
-    document.getElementById('bedrockPlayers').textContent = project.accounts.bedrock < 0 ? "Wurde nicht unterstützt" : project.accounts.bedrock;
-        // set rect width
-    document.getElementById('totalPlayersRect').style.width = (project.accounts.players < 0 
-        ? (project.accounts.java + (project.accounts.bedrock < 0 ? 0 : project.accounts.bedrock) + 40) 
-        : project.accounts.players + 20)  
-        + "px";
-    document.getElementById('javaPlayersRect').style.width = project.accounts.java < 0 ? 0 : project.accounts.java + 20 +"px";
-    document.getElementById('bedrockPlayersRect').style.width = project.accounts.bedrock < 0 ? 0 : project.accounts.bedrock + 20 +"px";
-        // set special text
-    if (project.accounts.players > 0) {
-        document.getElementById('totalText').textContent = "Verschiedene Spieler";
-    }
-    if (project.accounts.java < 0) {
-        document.getElementById('javaPlayers').classList.add('empty');
-    }
-    if (project.accounts.bedrock < 0) {
-        document.getElementById('bedrockPlayers').classList.add('empty');
-    }
+    // players
+    const { players, java, bedrock } = project.accounts;
+    const total = players < 0 ? java + Math.max(bedrock, 0) : players;
 
+    setPlayerStat('total', total);
+    setPlayerStat('java', java);
+    setPlayerStat('bedrock', bedrock);
+    document.getElementById('totalText').textContent = players < 0 ? 'Accounts insgesamt' : 'Verschiedene Spieler';
 }
 
+// value < 0 means the edition was not supported in that project
+function setPlayerStat(name, value) {
+    const text = document.getElementById(`${name}Players`);
+    const rect = document.getElementById(`${name}PlayersRect`);
+    const supported = value >= 0;
 
+    text.textContent = supported ? value : 'Wurde nicht unterstützt';
+    text.classList.toggle('empty', !supported);
+    rect.style.width = supported ? `${value + 20}px` : '0px';
+}
 
-function screenshot(direction, project) {
-    screenshotN += direction; 
-    
+function screenshot(direction) {
+    screenshotN += direction;
     if (screenshotN > project.numScreenshots) screenshotN = 1;
     if (screenshotN < 1) screenshotN = project.numScreenshots;
+
     document.getElementById('screenshot').src = `../assets/screenshots/${project.id}/${screenshotN}.webp`;
 }

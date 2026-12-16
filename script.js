@@ -1,96 +1,76 @@
+// date the countdown counts from/to (end of Masters of Crafters 4)
+const COUNTDOWN_DATE = new Date('2024-10-20T00:00:00+02:00').getTime();
+
 document.addEventListener('DOMContentLoaded', () => {
-    let bgMoc = Math.floor(Math.random() * projects.length);
-    let bgScreenshot = Math.floor(Math.random() * projects[bgMoc].numScreenshots) + 1;
-    document.getElementById('backgroundImage').style.backgroundImage = `url(./assets/screenshots/${projects[bgMoc].id}/${bgScreenshot}.webp)`;
+    setRandomBackground();
+    startCountdown();
 
-    // count down timer
-    const second = 1000,
-    minute = second * 60,
-    hour = minute * 60,
-    day = hour * 24
-    var x
-    let startday = "October 20, 2024 00:00:00"
-    countDown = new Date(startday).getTime()
-    x = setInterval(function () {
-        let now = new Date().getTime();
-        distance = countDown - now;
-
-
-        var delta = Math.abs(countDown - now) / 1000;
-
-        var days = Math.floor(delta / 86400);
-        delta -= days * 86400;
-
-        var hours = Math.floor(delta / 3600) % 24;
-        delta -= hours * 3600;
-
-        var minutes = Math.floor(delta / 60) % 60;
-        delta -= minutes * 60;
-
-        var seconds = Math.floor(delta % 60);
-
-
-        document.getElementById("days").innerText = days
-        document.getElementById("hours").innerText = hours
-        document.getElementById("minutes").innerText = minutes
-        document.getElementById("seconds").innerText = seconds
-    }, 0)
-
-    document.addEventListener('scroll', (event) => {
-        // console.log('scroll');
-    
-        let navItems = document.getElementsByClassName('navItem');
-        
-        for (let i = 0; i < navItems.length; i++) {
-            let hash = navItems[i].getAttribute('href');
-            let hElement;
-            if (hash == '#') hElement = document.getElementById('backgroundImage');
-            else hElement = document.querySelector(hash);
-            if (hElement != null) {
-                
-                let rect = hElement.getBoundingClientRect();
-                if (rect.top >= 0 && rect.top <= window.innerHeight) navItems[i].classList.add('navActive');
-                else navItems[i].classList.remove('navActive');
-                
-
-            }
-    
-        }
-    });
+    document.addEventListener('scroll', updateActiveNav, { passive: true });
 
     if (window.location.hash) {
-        navClick(document.querySelector(`a[href="${window.location.hash}"]`));
-
-        window.scrollTo({
-            top: hElement.offsetTop + window.innerHeight,
-            behavior: 'smooth'
-        });
+        const navItem = document.querySelector(`.navItem[href="${CSS.escape(window.location.hash)}"]`);
+        if (navItem) navClick(navItem);
     }
-
 });
 
-function scrollHint() { // scroll to content
+function setRandomBackground() {
+    const project = projects[Math.floor(Math.random() * projects.length)];
+    const screenshot = Math.floor(Math.random() * project.numScreenshots) + 1;
+    document.getElementById('backgroundImage').style.backgroundImage = `url(./assets/screenshots/${project.id}/${screenshot}.webp)`;
+}
 
+function startCountdown() {
+    const fields = {
+        days: document.getElementById('days'),
+        hours: document.getElementById('hours'),
+        minutes: document.getElementById('minutes'),
+        seconds: document.getElementById('seconds'),
+    };
+
+    const update = () => {
+        let delta = Math.floor(Math.abs(COUNTDOWN_DATE - Date.now()) / 1000);
+
+        fields.days.textContent = Math.floor(delta / 86400);
+        delta %= 86400;
+        fields.hours.textContent = Math.floor(delta / 3600);
+        delta %= 3600;
+        fields.minutes.textContent = Math.floor(delta / 60);
+        fields.seconds.textContent = delta % 60;
+    };
+
+    update();
+    setInterval(update, 1000);
+}
+
+function updateActiveNav() {
+    for (const navItem of document.getElementsByClassName('navItem')) {
+        const hash = navItem.getAttribute('href');
+        const target = hash === '#' ? document.getElementById('backgroundImage') : document.querySelector(hash);
+        if (!target) continue;
+
+        const rect = target.getBoundingClientRect();
+        navItem.classList.toggle('navActive', rect.top >= 0 && rect.top <= window.innerHeight);
+    }
+}
+
+function scrollHint() { // scroll to content
     window.scrollTo({
         top: document.getElementById('content').offsetTop,
         behavior: 'smooth'
     });
-    
 }
 
 function navClick(element) {
-    let navItems = document.getElementsByClassName('navItem');
-    for (let i = 0; i < navItems.length; i++) {
-        navItems[i].classList.remove('navActive');
+    for (const navItem of document.getElementsByClassName('navItem')) {
+        navItem.classList.remove('navActive');
     }
     element.classList.add('navActive');
-    
-    let hash = element.getAttribute('href');
-    if (hash != '#' && hash != '#infoDiv') {
-        let hElement = document.querySelector(hash);
-        hElement.classList.add('glow');
-        setTimeout(() => {
-            hElement.classList.remove('glow');
-        }, 3000);
+
+    const hash = element.getAttribute('href');
+    if (hash !== '#' && hash !== '#infoDiv') {
+        const target = document.querySelector(hash);
+        if (!target) return;
+        target.classList.add('glow');
+        setTimeout(() => target.classList.remove('glow'), 3000);
     }
 }

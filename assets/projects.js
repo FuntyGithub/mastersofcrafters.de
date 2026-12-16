@@ -52,8 +52,8 @@ const projects = [
         startTimestamp: 1699657200,
         endTimestamp: 1729288800,
         accounts: {
-            players: 95,
-            java: 87,
+            players: 89,
+            java: 85,
             bedrock: 20
         },
         download: "https://kdrive.infomaniak.com/app/share/861788/6df5c095-d509-4259-9567-3995740d495c/files/51921",
