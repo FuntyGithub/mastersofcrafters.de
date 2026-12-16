@@ -1,3 +1,7 @@
+/* ==========================================================================
+   Shared styles (landing page + project page)
+   ========================================================================== */
+
 @font-face {
     font-family: 'Roboto';
     src: url('assets/fonts/roboto-latin-variable.woff2') format('woff2');
@@ -6,15 +10,75 @@
     font-display: swap;
 }
 
+:root {
+    --bg-color: #252525;
+    --bg-deep: #1b1b1a;
+    --surface: rgba(27, 27, 26, 0.72);
+    --text-color: #d4761d;      /* orange */
+    --text-color2: #fc9434;     /* light orange (titles, accents) */
+    --text-shine: #ffc895;
+    --text-body: #eedccb;       /* warm off-white for longer texts */
+    --text-muted: #b9a28c;
+    --border-color: rgba(252, 148, 52, 0.35);
+
+    --radius: 14px;
+    --radius-small: 10px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --glow: 0 0 22px rgba(252, 148, 52, 0.45);
+    --transition: 0.3s ease;
+
+    --nav-size: 46px;
+    color-scheme: dark;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, system-ui, sans-serif;
+    line-height: 1.5;
+    background-color: var(--bg-color);
+    color: var(--text-body);
+    -webkit-font-smoothing: antialiased;
+    -ms-overflow-style: none;   /* IE and Edge */
+    scrollbar-width: none;      /* Firefox */
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--text-shine);
+    outline-offset: 3px;
+}
+
 /* Font Awesome Free icons (CC BY 4.0, see attribution inside the svg files) used as mask, so they take the text color */
 .icon {
     display: inline-block;
+    flex-shrink: 0;
     width: 1em;
     height: 1em;
     background-color: currentColor;
     -webkit-mask: var(--icon) center / contain no-repeat;
     mask: var(--icon) center / contain no-repeat;
-    vertical-align: middle;
+    vertical-align: -0.125em;
 }
 .icon-house { --icon: url('assets/icons/house-solid.svg'); }
 .icon-info { --icon: url('assets/icons/circle-info-solid.svg'); }
@@ -23,508 +87,471 @@
 .icon-arrow-right { --icon: url('assets/icons/right-long-solid.svg'); }
 .icon-external { --icon: url('assets/icons/up-right-from-square-solid.svg'); }
 
-html {
-    scroll-behavior: smooth;
-}
-.darkmode {
-    --bg-color: #252525;
-    --text-color: #d4761d;
-    --text-color2: #fc9434;
-    --text-shine: #ffc895;
-    --border-color: #836b00;
-}
-.lightmode {
-    --bg-color: #dadada;
-    --text-color: #d4761d;
-    --text-color2: #fc9434;
-    --text-shine: #ffc895;
-    --border-color: #836b00;
-}
-
-body {
-    font-family: Roboto, sans-serif;
-    background-color: var(--bg-color);
-    top: 0;
-    left: 0;
-    margin: 0;
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
-}
-body::-webkit-scrollbar {
-    display: none;
-}
-h1 {
-    color: var(--text-color2);
-    font-size: 85px;
-    width: fit-content;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 100px;
-    margin-bottom: 100px;
-
-    text-decoration: underline var(--text-color) 5px;
-    text-underline-offset: 10px;
-    transition: 0.5s;
-}
-
-h1:hover {
-    transition: 0.5s;
-    transform: scale(1.005);
-}
-
+/* blurred screenshot behind the page head */
 #backgroundImage {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-    filter: blur(10px);
-
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100vh;
+    filter: blur(10px) brightness(0.85);
+    transform: scale(1.06); /* hides the blurred, darker edges */
 }
 
-.container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: fit-content;
-    margin: 0 auto;
-    padding: 0 20px;
-    background-color: #252525a7;
-    border-radius: 10px;
-    border: 2px solid var(--border-color);
-    box-shadow: 0 0 10px var(--text-color2);
-    color: var(--text-color);
-    font-size: 30px;
-    transition: 0.5s;
-}
-.container:hover, .seasonContainer:hover {
-    box-shadow: 0 0 25px var(--text-color2);
-    transform: scale(1.005);
-    transition: 0.5s;
-}
-.seasonContainer:hover {
-    cursor: pointer;
-}
-
-li {
-    display: inline-block;
-    font-size: 32px;
-    list-style-type: none;
-    padding: 32px;
-    text-transform: uppercase;
-}
-
-li span {
-    display: block;
-    font-size: 56px;
-    margin-bottom: 10px;
-    text-align: center;
-}
-
-#scrollHint {
-    border-radius: 50%;
-    border: 2px solid var(--border-color);
-    box-shadow: 0 0 10px var(--text-color2);
-    color: var(--text-color);
-    font-size: 30px;
-    height: 50px;
-    width: 50px;
-    margin: 0 auto;
-    padding: 0;
-    position: absolute;
-    bottom: 50px;
-    left: 50%;
-    transform: translateX(-50%);
-    animation: bounce 1s infinite;
-    text-align: center;
-    background-color: #252525a7;
-    transition: 0.5s;
-}
-
-#scrollHint:hover {
-    cursor: pointer;
-    box-shadow: 0 0 20px var(--text-color2);
-    transition: 0.5s;
-}
-
-@keyframes bounce {
-    0% {
-        transform: translateX(-50%) translateY(0);
-    }
-    50% {
-        transform: translateX(-50%) translateY(-10px);
-    }
-    100% {
-        transform: translateX(-50%) translateY(0);
-    }
-}
-
-#scrollHint > i {
-    font-size: 30px;
-    line-height: 50px;
-    transition: 0.5s;
-}
-
-#scrollHint > i:hover {
-    transition: 0.5s;
+h1 {
+    margin: 0;
     color: var(--text-color2);
-}
-
-#content {
-    position: absolute;
-    top: 100vh;
-    left: 0;
-    width: 100%;
-    padding-bottom: 100px;
+    font-size: clamp(2.4rem, 1rem + 6vw, 5.3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+    text-decoration: underline var(--text-color) 0.06em;
+    text-underline-offset: 0.14em;
 }
 
 .shine {
     background: linear-gradient(90deg, var(--text-color2) 0%, var(--text-color2) 40%, var(--text-shine) 50%, var(--text-color2) 60%, var(--text-color2) 100%);
     background-size: 400% 400%;
-
-    background-clip: text;
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
-    -moz-background-clip: text;
-    -moz-text-fill-color: transparent;
-
     animation: shine 20s infinite;
 }
 
 @keyframes shine {
-    0% {
-        background-position: 400% 0;
-    }
-    100% {
-        background-position: 0 0;
-    }
+    0% { background-position: 400% 0; }
+    100% { background-position: 0 0; }
 }
 
-#infoDiv {
-    display: flex;
-    flex-direction: row;
-    height: 400px;
-    justify-content: center;
+.card {
+    background-color: var(--surface);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+}
+
+.cardTitle {
+    margin: 0 0 0.75rem;
+    color: var(--text-color2);
+    font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+/* key/value list, e.g. "Start: 11.11.2023" */
+.facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.2rem 1rem;
+    margin: 0;
+}
+.facts dt {
+    color: var(--text-muted);
+}
+.facts dd {
+    margin: 0;
+    color: var(--text-color2);
+    font-weight: 500;
+}
+
+.button {
+    display: inline-flex;
     align-items: center;
-    position: relative;
-    width: 100%;
-    margin-bottom: 100px;
-    margin-top: 50px;
-    margin-left: auto;
-    margin-right: auto;
-
-}
-#infoDiv > * {
-    text-align: center;
-    margin: 0 auto;
-}
-
-#infoTextDiv {
-    font-size: 20px;
-    padding: 20px;
-    text-align: center;
-    height: fit-content;
-    width: fit-content;
-    margin: auto;
-    background-color: #1b1b1a;
-}
-
-#discordIframe {
-    box-shadow: 0 0 10px var(--text-color2);
-    border-radius: 10px;
-    transition: 0.5s;
-}
-#discordIframe:hover {
-    box-shadow: 0 0 20px var(--text-color2);
-    transition: 0.5s;
-}
-
-#navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 10px;
-    height: 100vh;
+    gap: 0.5em;
+    padding: 0.7em 1.1em;
+    border: 0;
+    border-radius: var(--radius-small);
     background-color: var(--text-color2);
-    margin-left: 30px;
-    opacity: 0.25;
-
-    display: grid;
-    align-items: center;
-    justify-items: center;
-    transition: 0.5s;
-}
-
-#navbar:hover {
-    opacity: 1;
-    transition: 0.5s;
-}
-
-#navSeasons {
-    display: grid;
-    gap: 15px;
-
-}
-
-.navItem {
-    background-color: var(--text-color);
-    width: 50px;
-    height: 50px;
-    margin-left: -20px;
-    box-shadow: 0 0 5px var(--text-color2);
-    border: 2px solid var(--text-color2);
-    border-radius: 10px;
-    transition: 0.5s;
-}
-.navItem:hover {
+    color: var(--bg-deep);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 0 20px var(--text-color2);
-    transform: scale(1.05);
-    transition: 0.5s;
+    transition: background-color var(--transition), box-shadow var(--transition);
 }
-
-.navItem > * {
-    width: 100%;
-    height: 100%;
-    font-size: 35px;
-    color: var(--bg-color);
-    text-align: center;
+.button:hover {
+    background-color: var(--text-shine);
+    box-shadow: var(--glow);
 }
-
-.navItem > i {
-    line-height: 50px;
-}
-
-.navItem > img {
-    border-radius: 10px;
+.button:active {
+    background-color: var(--text-color);
 }
 
 .glow {
-    animation: glow 0.5s ease-in-out infinite alternate;
+    animation: glow 0.5s ease-in-out 6 alternate;
 }
 
 @keyframes glow {
-    0% {
-        box-shadow: 0 0 10px var(--text-color2);
+    from { box-shadow: 0 0 10px var(--text-color2); }
+    to { box-shadow: 0 0 28px var(--text-shine); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
-    100% {
-        box-shadow: 0 0 20px var(--text-shine);
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
 
-.navActive {
-    border: 2px solid var(--text-shine);
-    box-shadow: 0 0 20px var(--text-shine);
 
-    transition: 0.5s;
+/* ==========================================================================
+   Landing page
+   ========================================================================== */
 
-    background: linear-gradient(45deg, var(--text-color2) 0%, var(--text-color2) 40%, var(--text-shine) 50%, var(--text-color2) 60%, var(--text-color2) 100%);
-    background-size: 800% 400%;
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2.5rem, 8vh, 5rem);
+    padding: 4rem 1rem 7rem;
+}
 
-    animation: shine 20s infinite;
+/* fade the background image into the page color */
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 30%;
+    z-index: -1;
+    background: linear-gradient(to bottom, transparent, var(--bg-color));
+    pointer-events: none;
+}
+
+#countdownDiv {
+    width: min(100%, 860px);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    text-align: center;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-color);
+    font-size: clamp(0.75rem, 0.5rem + 0.9vw, 1.3rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.countdown span {
+    display: block;
+    color: var(--text-color2);
+    font-size: clamp(2rem, 1.2rem + 3.5vw, 3.6rem);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    line-height: 1.2;
+}
+
+#scrollHint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background-color: var(--surface);
+    color: var(--text-color2);
+    font-size: 1.4rem;
+    transform: translateX(-50%);
+    animation: bounce 1.2s ease-in-out infinite;
+    transition: box-shadow var(--transition), color var(--transition);
+}
+
+#scrollHint:hover {
+    box-shadow: var(--glow);
+    color: var(--text-shine);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+#content {
+    width: min(100% - 2rem, 1100px);
+    margin: 0 auto;
+    padding: 2rem 0 7rem; /* leaves room for the mobile bottom bar */
+}
+
+#content > section {
+    scroll-margin-top: 2rem;
+}
+
+#infoDiv {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+}
+
+#infoTextDiv {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
+}
+
+#infoTextDiv p {
+    margin: 0 0 0.75rem;
+}
+#infoTextDiv p:last-child {
+    margin-bottom: 0;
+}
+
+#discordIframe {
+    width: 100%;
+    height: 400px;
+    padding: 0;
 }
 
 #seasons {
     display: grid;
-    gap: 50px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+    gap: 1.5rem;
 }
 
-.seasonContainer {
-    display: flex;
-    flex-direction: row;
-
-    margin: 0 auto;
-    background-color: #1b1b1a;
-    border-radius: 10px;
-    border: 2px solid var(--border-color);
-    box-shadow: 0 0 10px var(--text-color2);
-    color: var(--text-color);
-    font-size: 20px;
-    transition: 0.5s;
-
-    overflow: hidden;
-    width: 50%;
+.seasonCard {
+    display: grid;
+    grid-template-columns: clamp(90px, 28%, 170px) 1fr;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+    padding: clamp(1rem, 2.5vw, 1.5rem);
     text-decoration: none;
+    scroll-margin: 2rem;
 }
+
+.seasonCard:hover {
+    transform: translateY(-3px);
+    border-color: var(--text-color2);
+    box-shadow: var(--shadow), var(--glow);
+}
+
 .seasonLogo {
-    width: 33%;
-    height: auto;
-    max-width: 210px;
-    max-height: 210px;
-    box-shadow: 0 0 10px var(--text-color2);
-}
-.seasonDiv{
-    padding-left: 20px;
+    width: 100%;
+    border-radius: var(--radius-small);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
-.title {
+.seasonTitle {
+    margin: 0 0 0.6rem;
     color: var(--text-color2);
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+    line-height: 1.25;
 }
 
-.title.season {
-    text-decoration: underline;
+.seasonCard .facts {
+    font-size: 0.95rem;
 }
 
-.button {
-    padding: 10px;
-    display: inline-block;
-    border-radius: 10px;
-    background-color: var(--text-color2);
-    color: var(--bg-color);
-    font-size: 13px;
-    font-weight: bold;
+.moreLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-top: 0.8rem;
+    color: var(--text-color);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    
-    margin: auto 15px 15px auto;
-
-    transition: 0.5s;
+    transition: gap var(--transition), color var(--transition);
 }
 
-.button:hover {
-    cursor: pointer;
-    background-color: var(--text-shine);
-    transition: 0.5s;
+.seasonCard:hover .moreLink {
+    gap: 0.7em;
+    color: var(--text-shine);
 }
 
-.button:active {
+/* --- navigation: side rail on large screens --- */
+
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 24px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    height: 100vh;
+    opacity: 0.55;
+    transition: opacity var(--transition);
+}
+
+/* the line behind the items */
+#navbar::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: 4px;
+    border-radius: 2px;
+    background-color: var(--text-color2);
+    opacity: 0.35;
+    transform: translateX(-50%);
+}
+
+#navbar:hover,
+#navbar:focus-within {
+    opacity: 1;
+}
+
+#navSeasons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 2.5rem;
+}
+
+.navItem {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--nav-size);
+    height: var(--nav-size);
+    overflow: hidden;
+    border: 2px solid var(--text-color2);
+    border-radius: var(--radius-small);
     background-color: var(--text-color);
-    transition: 0.5s;
+    color: var(--bg-color);
+    font-size: 1.5rem;
+    transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
 }
 
-@media screen and (max-width: 1030px) {
+.navItem:hover {
+    transform: scale(1.08);
+    box-shadow: var(--glow);
+}
+
+.navItem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.navActive {
+    border-color: var(--text-shine);
+    box-shadow: 0 0 18px var(--text-shine);
+}
+
+/* --- responsive --- */
+
+/* keep content clear of the side rail */
+@media (min-width: 901px) and (max-width: 1280px) {
+    #content {
+        width: min(100% - 140px, 1100px);
+        margin-left: 110px;
+    }
+}
+
+@media (max-width: 900px) {
     #infoDiv {
-        flex-direction: column;
-        height: fit-content;
-    }
-    #infoTextDiv {
-        margin-bottom: 20px;
-    }
-    #discordIframe {
-        height: 350px;
-        width: 50%;
-    }
-    #seasons {
         grid-template-columns: 1fr;
     }
-    .seasonContainer {
-        width: 80%;
-    }
-    .seasonLogo {
-        width: 100%;
-    }
-    #countdownDiv {
-        max-width: 80%;
-    }
-    li {
-        font-size: 20px;
-    }
-    li span {
-        font-size: 35px;
-    }
 
-}
-
-@media screen and (max-width: 800px) {
-    #infoDiv {
-        flex-direction: column;
-        height: fit-content;
-    }
-    #infoTextDiv {
-        margin-bottom: 20px;
-    }
-    #discordIframe {
-        height: 350px;
-        width: 50%;
-    }
-    #seasons {
-        grid-template-columns: 1fr;
-    }
-    .seasonContainer {
-        width: 70%;
-        font-size: 15px;
-    }
-    .seasonContainer > * > .title {
-        font-size: 25px;
-    }
-    .seasonLogo {
-        width: 100%;
-    }
-    #countdownDiv {
-        font-size: 20px;
-    }
-    li {
-        font-size: 15px;
-    }
-    li span {
-        font-size: 30px;
-    }
-    #heading {
-        font-size: 70px;
-    }
-}
-
-@media screen and (max-width: 830px) {
-    li {
-        padding: 15px;
-    }
-}
-
-@media screen and (max-width: 700px) {
+    /* navigation becomes a bottom bar */
     #navbar {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        flex-direction: row;
+        gap: 8px;
+        height: auto;
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+        opacity: 1;
+        background-color: rgba(27, 27, 26, 0.85);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border-color);
+    }
+    #navbar::before {
         display: none;
     }
+    #navSeasons {
+        flex-direction: row;
+        gap: 8px;
+        margin: 0 0 0 8px;
+    }
+    .navItem {
+        --nav-size: 42px;
+        font-size: 1.3rem;
+    }
+    .navItem:hover {
+        transform: none;
+    }
+
+    .hero {
+        padding-bottom: 9rem;
+    }
+    #scrollHint {
+        bottom: calc(76px + env(safe-area-inset-bottom)); /* above the bottom bar */
+    }
 }
 
-@media screen and (max-width: 630px) {
-    #heading {
-        font-size: 60px;
-    }
-    .seasonContainer {
-        width: 90%;
-    }
-    #countdownDiv {
-        font-size: 15px;
-    }
-    #infoTextDiv {
-        padding: 10px;
-        width: 90%;
-    }
-
-}
-
-@media screen and (max-width: 530px) {
-    #heading {
-        font-size: 50px;
-        text-align: center;
-    }
-    li {
-        font-size: 10px;
-    }
-    li span {
-        font-size: 25px;
-    }
-    
-    .seasonContainer {
-        width: 80%;
-        flex-direction: column;
-    }
-    .seasonContainer > * > .title {
-        font-size: 20px;
-    }
-    .seasonContainer > .button {
-        align-self: unset;
-    }
-    .seasonLogo {
-        align-self: center;
+@media (max-width: 520px) {
+    .countdown {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 1.25rem;
     }
     #discordIframe {
-        height: 300px;
-        width: 80%;
+        height: 360px;
+    }
+    /* logo + title in one row, facts below */
+    .seasonCard {
+        grid-template-columns: 72px 1fr;
+        grid-template-areas:
+            "logo title"
+            "info info";
+        row-gap: 1rem;
+    }
+    .seasonLogo {
+        grid-area: logo;
+    }
+    .seasonInfo {
+        display: contents;
+    }
+    .seasonTitle {
+        grid-area: title;
+        margin: 0;
+    }
+    .seasonCard .facts,
+    .seasonCard .moreLink {
+        grid-column: 1 / -1;
+    }
+    .seasonCard .moreLink {
+        margin-top: 0;
     }
 }
 
+@media (max-width: 360px) {
+    .navItem {
+        --nav-size: 38px;
+    }
+}

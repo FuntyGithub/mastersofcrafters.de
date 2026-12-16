@@ -29,121 +29,113 @@
 
 <body class="darkmode">
 
-    <div id="backgroundImage"></div>
-    <h1 class="shine" id="heading">Masters of Crafters</h1>
+    <header id="top" class="hero">
+        <div id="backgroundImage" aria-hidden="true"></div>
 
-    <div class="container" id="countdownDiv">
-        <!-- <h2 class="title">Masters of Crafters 4 startet in:</h2> -->
-        <!-- <h2 class="title">Masters of Crafters 4 l&auml;uft seit:</h2> -->
-        <h2 class="title">Masters of Crafters 4 endete vor:</h2>
-        <!-- <span id="hours">soon...</span> -->
-        <ul>
-            <li><span id="days">??</span>Tagen</li>
-            <li><span id="hours">??</span>Stunden</li>
-            <li><span id="minutes">??</span>Minuten</li>
-            <li><span id="seconds">??</span>Sekunden</li>
-        </ul>
-    </div>
+        <h1 class="shine" id="heading">Masters of Crafters</h1>
 
-    <div id="scrollHint" onclick="scrollHint()">
-        <span class="icon icon-chevron-down" aria-hidden="true"></span>
-    </div>
+        <section class="card" id="countdownDiv" aria-labelledby="countdownTitle">
+            <!-- <h2 class="cardTitle" id="countdownTitle">Masters of Crafters 5 startet in:</h2> -->
+            <!-- <h2 class="cardTitle" id="countdownTitle">Masters of Crafters 5 l&auml;uft seit:</h2> -->
+            <h2 class="cardTitle" id="countdownTitle">Masters of Crafters 4 endete vor:</h2>
+            <ul class="countdown">
+                <li><span id="days">–</span>Tagen</li>
+                <li><span id="hours">–</span>Stunden</li>
+                <li><span id="minutes">–</span>Minuten</li>
+                <li><span id="seconds">–</span>Sekunden</li>
+            </ul>
+        </section>
 
-    <div id="content">
-        <br>
-        <div id="infoDiv">
-            <div class="container" id="infoTextDiv">
-                <h2 class="title">Masters of Crafters</h2>
-                <p>Masters of Crafters ist eine Minecraft-Projektreihe. 
-                    <br>
-                    Sie basiert auf dem Spielprinzip SMP (Survival Multiplayer). 
-                    <br>
-                    Auf dieser Website findest du alle Infos zu den bisherigen Staffeln.
+        <a id="scrollHint" href="#infoDiv" aria-label="Nach unten scrollen">
+            <span class="icon icon-chevron-down" aria-hidden="true"></span>
+        </a>
+    </header>
+
+    <main id="content">
+
+        <section id="infoDiv">
+            <div class="card" id="infoTextDiv">
+                <h2 class="cardTitle">Masters of Crafters</h2>
+                <p>
+                    Masters of Crafters ist eine Minecraft-Projektreihe.
+                    Sie basiert auf dem Spielprinzip SMP (Survival Multiplayer).
                 </p>
+                <p>Auf dieser Website findest du alle Infos zu den bisherigen Staffeln.</p>
             </div>
-            <iframe title="masters of crafters discord" id="discordIframe" src="https://discord.com/widget?id=962143170051858452&theme=dark" width="350" height="100%" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
-               
+            <iframe title="Discord-Server von Masters of Crafters" id="discordIframe" class="card" src="https://discord.com/widget?id=962143170051858452&amp;theme=dark" loading="lazy" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+        </section>
+
+        <section id="seasons" aria-label="Staffeln">
+            <a class="card seasonCard" id="season4" href="./project/#moc4">
+                <img src="./assets/logos/moc4-512.webp" alt="Logo von Masters of Crafters 4" class="seasonLogo" width="512" height="512" loading="lazy">
+                <div class="seasonInfo">
+                    <h3 class="seasonTitle">Masters of Crafters 4</h3>
+                    <dl class="facts">
+                        <dt>Version</dt><dd>1.20.2 Java &amp; Bedrock Edition</dd>
+                        <dt>Start</dt><dd>11.11.2023</dd>
+                        <dt>Ende</dt><dd>19.10.2024</dd>
+                        <dt>Teilnehmer</dt><dd>89</dd>
+                    </dl>
+                    <span class="moreLink">Mehr Infos <span class="icon icon-arrow-right" aria-hidden="true"></span></span>
+                </div>
+            </a>
+
+            <a class="card seasonCard" id="season3" href="./project/#moc3">
+                <img src="./assets/logos/moc3-512.webp" alt="Logo von Masters of Crafters 3" class="seasonLogo" width="512" height="512" loading="lazy">
+                <div class="seasonInfo">
+                    <h3 class="seasonTitle">Masters of Crafters 3</h3>
+                    <dl class="facts">
+                        <dt>Version</dt><dd>1.19 Java &amp; Bedrock Edition</dd>
+                        <dt>Start</dt><dd>05.08.2022</dd>
+                        <dt>Ende</dt><dd>26.11.2022</dd>
+                        <dt>Teilnehmer</dt><dd>95</dd>
+                    </dl>
+                    <span class="moreLink">Mehr Infos <span class="icon icon-arrow-right" aria-hidden="true"></span></span>
+                </div>
+            </a>
+
+            <a class="card seasonCard" id="season2" href="./project/#moc2">
+                <img src="./assets/logos/moc2-512.webp" alt="Logo von Masters of Crafters 2" class="seasonLogo" width="512" height="512" loading="lazy">
+                <div class="seasonInfo">
+                    <h3 class="seasonTitle">Masters of Crafters 2</h3>
+                    <dl class="facts">
+                        <dt>Version</dt><dd>1.17 Java &amp; Bedrock Edition</dd>
+                        <dt>Start</dt><dd>26.06.2021</dd>
+                        <dt>Ende</dt><dd>13.11.2021</dd>
+                        <dt>Teilnehmer</dt><dd>96</dd>
+                    </dl>
+                    <span class="moreLink">Mehr Infos <span class="icon icon-arrow-right" aria-hidden="true"></span></span>
+                </div>
+            </a>
+
+            <a class="card seasonCard" id="season1" href="./project/#moc1">
+                <img src="./assets/logos/moc1-512.webp" alt="Logo von Masters of Crafters 1" class="seasonLogo" width="512" height="512" loading="lazy">
+                <div class="seasonInfo">
+                    <h3 class="seasonTitle">Masters of Crafters 1</h3>
+                    <dl class="facts">
+                        <dt>Version</dt><dd>1.16.4 Java Edition</dd>
+                        <dt>Start</dt><dd>05.04.2020</dd>
+                        <dt>Ende</dt><dd>18.01.2021</dd>
+                        <dt>Teilnehmer</dt><dd>67</dd>
+                    </dl>
+                    <span class="moreLink">Mehr Infos <span class="icon icon-arrow-right" aria-hidden="true"></span></span>
+                </div>
+            </a>
+
+        </section>
+
+    </main>
+
+    <nav id="navbar" aria-label="Seitennavigation">
+        <a class="navItem" href="#top" title="Start" aria-label="Start"><span class="icon icon-house" aria-hidden="true"></span></a>
+        <a class="navItem" href="#infoDiv" title="Info" aria-label="Info"><span class="icon icon-info" aria-hidden="true"></span></a>
+        <div id="navSeasons">
+            <a class="navItem" href="#season4" title="Masters of Crafters 4" aria-label="Masters of Crafters 4"><img src="./assets/logos/moc4-128.webp" alt="" width="128" height="128"></a>
+            <a class="navItem" href="#season3" title="Masters of Crafters 3" aria-label="Masters of Crafters 3"><img src="./assets/logos/moc3-128.webp" alt="" width="128" height="128"></a>
+            <a class="navItem" href="#season2" title="Masters of Crafters 2" aria-label="Masters of Crafters 2"><img src="./assets/logos/moc2-128.webp" alt="" width="128" height="128"></a>
+            <a class="navItem" href="#season1" title="Masters of Crafters 1" aria-label="Masters of Crafters 1"><img src="./assets/logos/moc1-128.webp" alt="" width="128" height="128"></a>
         </div>
-
-        <br>
-        <div id="seasons">
-
-            <a class="seasonContainer" id="season4" href="./project/#moc4" title="Klicke für mehr Infos zu Masters of Crafters 4">
-                <img src="./assets/logos/moc4-512.webp" alt="moc4 Logo" class="seasonLogo" width="512" height="512" loading="lazy">
-                <div class="seasonDiv">
-                    <h2 class="title season">Masters of Crafters 4</h2>
-                    <p>
-                        Version: <span class="title">1.20.2 Java & Bedrock Edition</span><br>
-                        Start: <span class="title">11.11.2023</span><br>
-                        Ende: <span class="title">19.10.2024</span><br>
-                        Teilnehmer: <span class="title">89</span><br>
-                    </p>
-                </div>
-            </a>
-
-            <a class="seasonContainer" id="season3" href="./project/#moc3" title="Klicke für mehr Infos zu Masters of Crafters 3">
-                <img src="./assets/logos/moc3-512.webp" alt="moc3 Logo" class="seasonLogo" width="512" height="512" loading="lazy">
-                <div class="seasonDiv">
-                    <h2 class="title season">Masters of Crafters 3</h2>
-                    <p>
-                        Version: <span class="title">1.19 Java & Bedrock Edition</span><br>
-                        Start: <span class="title">05.08.2022</span><br>
-                        Ende: <span class="title">26.11.2022</span><br>
-                        Teilnehmer: <span class="title">95</span><br>
-                    </p>
-                </div>
-            </a>
-            
-            <a class="seasonContainer" id="season2" href="./project/#moc2" title="Klicke für mehr Infos zu Masters of Crafters 2">
-                <img src="./assets/logos/moc2-512.webp" alt="moc2 Logo" class="seasonLogo" width="512" height="512" loading="lazy">
-                <div class="seasonDiv">
-                    
-                    <h2 class="title season">Masters of Crafters 2</h2>
-                    <p>
-                        Version: <span class="title">1.17 Java & Bedrock Edition</span><br>
-                        Start: <span class="title">26.06.2021</span><br>
-                        Ende: <span class="title">13.11.2021</span><br>
-                        Teilnehmer: <span class="title">96</span><br>
-                    </p>
-                </div>
-            </a>
-
-            <a class="seasonContainer" id="season1" href="./project/#moc1" title="Klicke für mehr Infos zu Masters of Crafters 1">
-                <img src="./assets/logos/moc1-512.webp" alt="moc1 Logo" class="seasonLogo" width="512" height="512" loading="lazy">
-                <div class="seasonDiv">
-                    
-                    <h2 class="title season">Masters of Crafters 1</h2>
-                    <p>
-                        Version: <span class="title">1.16.4 Java Edition</span><br>
-                        Start: <span class="title">05.04.2020</span><br>
-                        Ende: <span class="title">18.01.2021</span><br>
-                        Teilnehmer: <span class="title">67</span><br>
-                    </p>
-                </div>
-            </a>
-
-        </div>
-
-    </div>
-
-
-    <div id="navbar">
-            <a title="Home" class="navItem" onclick="navClick(this)" href="#"><span class="icon icon-house" aria-hidden="true"></span></a>
-            
-            <a title="Info" class="navItem" onclick="navClick(this)" href="#infoDiv"><span class="icon icon-info" aria-hidden="true"></span></a>
-            
-        <div id="navSeasons"> 
-                <a title="Masters of Crafters 4" class="navItem" onclick="navClick(this)" href="#season4"><img src="./assets/logos/moc4-128.webp" alt="moc4" width="128" height="128"></a>
-            
-                <a title="Masters of Crafters 3" class="navItem" onclick="navClick(this)" href="#season3"><img src="./assets/logos/moc3-128.webp" alt="moc3" width="128" height="128"></a>
-                
-                <a title="Masters of Crafters 2" class="navItem" onclick="navClick(this)" href="#season2"><img src="./assets/logos/moc2-128.webp" alt="moc2" width="128" height="128"></a>
-                
-                <a title="Masters of Crafters 1" class="navItem" onclick="navClick(this)" href="#season1"><img src="./assets/logos/moc1-128.webp" alt="moc1" width="128" height="128"></a>
-                
-        </div>
-
-    </div>
+    </nav>
 
 </body>
 
