@@ -27,86 +27,74 @@
 
 <body class="darkmode">
 
-    <div id="backgroundImage"></div>
+    <div id="backgroundImage" aria-hidden="true"></div>
 
-    <div id="header">
-        <div id="logo">
-
-            <img src="../assets/logos/moc4-512.webp" alt="Projektlogo" id="logoImg" width="512" height="512">
-
-            <a id="logoArrow" href="../" title="Zur&uuml;ck zur Startseite">
-                <img src="../assets/icons/left-long-solid.svg" alt="Zurück" id="arrowImg" class="icon">
-            </a>
-        </div>
-
+    <header id="header">
+        <a id="backLink" href="../" title="Zur&uuml;ck zur Startseite">
+            <span class="icon icon-arrow-left" aria-hidden="true"></span>
+            <span class="backText">&Uuml;bersicht</span>
+        </a>
+        <img src="../assets/logos/moc4-512.webp" alt="" id="logoImg" width="512" height="512">
         <h1 id="title" class="shine">Masters of Crafters</h1>
-    </div>
+    </header>
 
-    <div id="index">
+    <main id="index">
 
-        <div id="overview" class="section">
-            <div id="screenshotsOverview">
-                <img id="screenshotLeft" class="icon" src="../assets/icons/left-long-solid.svg" alt="⬅">
-                <img alt="Screenshot" id="screenshot" width="1920" height="1080">
-                <img id="screenshotRight" class="icon" src="../assets/icons/right-long-solid.svg" alt="➡">
+        <section class="card" id="gallery" aria-label="Screenshots">
+            <div id="slider">
+                <a id="screenshotLink" href="#" target="_blank" rel="noopener" title="In voller Aufl&ouml;sung &ouml;ffnen">
+                    <img alt="Screenshot" id="screenshot" width="1920" height="1080">
+                </a>
+                <button type="button" id="screenshotLeft" class="sliderButton" aria-label="Vorheriger Screenshot">
+                    <span class="icon icon-arrow-left" aria-hidden="true"></span>
+                </button>
+                <button type="button" id="screenshotRight" class="sliderButton" aria-label="N&auml;chster Screenshot">
+                    <span class="icon icon-arrow-right" aria-hidden="true"></span>
+                </button>
+                <span id="screenshotCounter" aria-live="polite"></span>
             </div>
+        </section>
 
-            <div>
-                <div class="inlineDiv section">
-                    <h3 class="title">Downloads</h3>
-                    <div>
-                        <a class="button" href="" target="_blank" id="downloadButton">
-                            <span class="icon icon-external" aria-hidden="true"></span>
-                            Download von externer Seite
-                        </a>
-                    </div>
+        <div id="details">
+            <section class="card detailCard">
+                <h2 class="cardTitle">Downloads</h2>
+                <a class="button" href="#" target="_blank" rel="noopener" id="downloadButton">
+                    <span class="icon icon-external" aria-hidden="true"></span>
+                    Download von externer Seite
+                </a>
+            </section>
+
+            <section class="card detailCard">
+                <h2 class="cardTitle">Dauer</h2>
+                <dl class="facts">
+                    <dt>Start</dt><dd id="startDate">?</dd>
+                    <dt>Ende</dt><dd id="endDate">?</dd>
+                    <dt>Dauer</dt><dd id="duration">?</dd>
+                </dl>
+            </section>
+
+            <section class="card detailCard">
+                <h2 class="cardTitle">Spieler auf der Whitelist</h2>
+                <div id="playerStats">
+                    <span class="statLabel" id="totalText">Accounts insgesamt</span>
+                    <div class="bar"><span class="barFill" id="totalPlayersRect"></span><span class="barValue" id="totalPlayers">?</span></div>
+
+                    <span class="statLabel">Java Accounts</span>
+                    <div class="bar"><span class="barFill" id="javaPlayersRect"></span><span class="barValue" id="javaPlayers">?</span></div>
+
+                    <span class="statLabel">Bedrock Accounts</span>
+                    <div class="bar"><span class="barFill" id="bedrockPlayersRect"></span><span class="barValue" id="bedrockPlayers">?</span></div>
                 </div>
-
-
-                <div class="inlineDiv section">
-
-                    <h3 class="title">Dauer</h3>
-                    <p>
-                        <b>Start:&nbsp;&nbsp;&nbsp;</b><span id="startDate">?</span><br>
-                        <b>Ende:&nbsp;&nbsp;&nbsp;</b><span id="endDate">?</span><br>
-                        <b>Dauer:&nbsp;&nbsp;</b><span id="duration">?</span><br>
-                    </p>
-
-                </div>
-
-                <div class="inlineDiv section">
-                    <h3 class="title">Spieler auf der Whitelist</h3>
-
-                    <svg id="playerStats">
-
-                        <g>
-                            <text class="outRect" x="10" y="50" id="totalText">Accounts insgesamt</text>
-                            <rect x="155" y="35" width="0px" id="totalPlayersRect"/>
-                            <text class="inRect" x="165" y="50" id="totalPlayers">?</text>
-                        </g>
-
-                        <g>
-                            <text class="outRect" x="10" y="80">Java Accounts</text>
-                            <rect x="155" y="65" width="100%" id="javaPlayersRect"/>
-                            <text class="inRect" x="165" y="80" id="javaPlayers">?</text>
-                        </g>
-
-                        <g>
-                            <text class="outRect" x="10" y="110">Bedrock Accounts</text>
-                            <rect x="155" y="95" width="0px" id="bedrockPlayersRect"/>
-                            <text class="inRect" x="165" y="110" id="bedrockPlayers">?</text>
-                        </g>
-
-                        <line x1="155" y1="10" x2="155" y2="140" stroke-width="2" stroke="var(--text-color2)" />
-                    </svg>
-                </div>
-
-            </div>
-
+            </section>
         </div>
-    </div>
+
+        <nav class="card" id="projectNav" aria-label="Alle Staffeln">
+            <h2 class="cardTitle">Alle Staffeln</h2>
+            <div id="projectLinks"></div>
+        </nav>
+
+    </main>
 
 </body>
-
 
 </html>

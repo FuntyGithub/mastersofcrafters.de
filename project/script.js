@@ -2,8 +2,8 @@ let project = null;     // currently shown project (see ../assets/projects.js)
 let screenshotN = 1;    // screenshot slider index
 
 document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('screenshotRight').addEventListener('click', () => screenshot(1));
-    document.getElementById('screenshotLeft').addEventListener('click', () => screenshot(-1));
+    buildProjectNav();
+    initSlider();
 
     checkHash();
     window.addEventListener('hashchange', checkHash);
@@ -42,22 +42,72 @@ function checkHash() {
     // players
     const { players, java, bedrock } = project.accounts;
     const total = players < 0 ? java + Math.max(bedrock, 0) : players;
+    const max = Math.max(total, java, bedrock);
 
-    setPlayerStat('total', total);
-    setPlayerStat('java', java);
-    setPlayerStat('bedrock', bedrock);
+    setPlayerStat('total', total, max);
+    setPlayerStat('java', java, max);
+    setPlayerStat('bedrock', bedrock, max);
     document.getElementById('totalText').textContent = players < 0 ? 'Accounts insgesamt' : 'Verschiedene Spieler';
+
+    // mark current project in the project navigation
+    document.querySelectorAll('#projectLinks a').forEach(link => {
+        const current = link.hash === '#' + project.id;
+        link.classList.toggle('current', current);
+        if (current) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // value < 0 means the edition was not supported in that project
-function setPlayerStat(name, value) {
+function setPlayerStat(name, value, max) {
     const text = document.getElementById(`${name}Players`);
-    const rect = document.getElementById(`${name}PlayersRect`);
+    const bar = document.getElementById(`${name}PlayersRect`);
     const supported = value >= 0;
 
     text.textContent = supported ? value : 'Wurde nicht unterstützt';
     text.classList.toggle('empty', !supported);
-    rect.style.width = supported ? `${value + 20}px` : '0px';
+    // set width after the next paint so the bar animates
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        bar.style.width = supported ? `${(value / max) * 100}%` : '0%';
+    }));
+}
+
+function buildProjectNav() {
+    const container = document.getElementById('projectLinks');
+    // newest project first, like on the landing page
+    [...projects].reverse().forEach(p => {
+        const link = document.createElement('a');
+        link.href = '#' + p.id;
+        link.className = 'projectLink';
+        link.innerHTML = `<img src="../assets/logos/${p.id}-128.webp" alt="" width="128" height="128" loading="lazy"><span></span>`;
+        link.querySelector('span').textContent = p.name;
+        container.append(link);
+    });
+}
+
+function initSlider() {
+    document.getElementById('screenshotRight').addEventListener('click', () => screenshot(1));
+    document.getElementById('screenshotLeft').addEventListener('click', () => screenshot(-1));
+
+    // arrow keys
+    document.addEventListener('keydown', event => {
+        if (event.target.closest('input, textarea')) return;
+        if (event.key === 'ArrowRight') screenshot(1);
+        if (event.key === 'ArrowLeft') screenshot(-1);
+    });
+
+    // swipe on touch screens
+    const slider = document.getElementById('slider');
+    let touchStartX = null;
+    slider.addEventListener('touchstart', event => touchStartX = event.touches[0].clientX, { passive: true });
+    slider.addEventListener('touchend', event => {
+        if (touchStartX === null) return;
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 40) screenshot(deltaX < 0 ? 1 : -1);
+        touchStartX = null;
+    });
 }
 
 function screenshot(direction) {
@@ -65,12 +115,15 @@ function screenshot(direction) {
     if (screenshotN > project.numScreenshots) screenshotN = 1;
     if (screenshotN < 1) screenshotN = project.numScreenshots;
 
-    document.getElementById('screenshot').src = screenshotUrl(screenshotN);
+    document.getElementById('screenshot').src = screenshotUrl(screenshotN, 'large');
+    document.getElementById('screenshotLink').href = screenshotUrl(screenshotN, 'original');
+    document.getElementById('screenshotCounter').textContent = `${screenshotN} / ${project.numScreenshots}`;
 
     // preload the next screenshot so the slider feels instant
-    new Image().src = screenshotUrl(screenshotN % project.numScreenshots + 1);
+    new Image().src = screenshotUrl(screenshotN % project.numScreenshots + 1, 'large');
 }
 
-function screenshotUrl(n) {
-    return `../assets/screenshots/${project.id}/large/${n}.webp`;
+function screenshotUrl(n, size) {
+    const folder = size === 'original' ? '' : size + '/';
+    return `../assets/screenshots/${project.id}/${folder}${n}.webp`;
 }
