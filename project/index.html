@@ -76,7 +76,7 @@
             <section class="card detailCard">
                 <h2 class="cardTitle">Spieler auf der Whitelist</h2>
                 <div id="playerStats">
-                    <span class="statLabel" id="totalText">Accounts insgesamt</span>
+                    <span class="statLabel">Accounts insgesamt</span>
                     <div class="bar"><span class="barFill" id="totalPlayersRect"></span><span class="barValue" id="totalPlayers">?</span></div>
 
                     <span class="statLabel">Java Accounts</span>
@@ -85,6 +85,11 @@
                     <span class="statLabel">Bedrock Accounts</span>
                     <div class="bar"><span class="barFill" id="bedrockPlayersRect"></span><span class="barValue" id="bedrockPlayers">?</span></div>
                 </div>
+
+                <dl class="facts" id="uniquePlayersFacts">
+                    <dt>Verschiedene Spieler</dt><dd id="uniquePlayers">?</dd>
+                </dl>
+                <p id="uniquePlayersNote" hidden>Weniger Spieler als Accounts, weil manche mit Java und Bedrock gespielt haben.</p>
             </section>
         </div>
 

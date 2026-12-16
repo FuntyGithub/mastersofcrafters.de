@@ -210,6 +210,25 @@
     white-space: normal;
 }
 
+#uniquePlayersFacts {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+#uniquePlayers.empty {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-style: italic;
+}
+
+#uniquePlayersNote {
+    margin: 0.4rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
 /* --- other projects --- */
 
 #projectLinks {

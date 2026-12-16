@@ -41,13 +41,18 @@ function checkHash() {
 
     // players
     const { players, java, bedrock } = project.accounts;
-    const total = players < 0 ? java + Math.max(bedrock, 0) : players;
-    const max = Math.max(total, java, bedrock);
+    const total = Math.max(java, 0) + Math.max(bedrock, 0);
+    const max = Math.max(total, 1);
 
     setPlayerStat('total', total, max);
     setPlayerStat('java', java, max);
     setPlayerStat('bedrock', bedrock, max);
-    document.getElementById('totalText').textContent = players < 0 ? 'Accounts insgesamt' : 'Verschiedene Spieler';
+
+    // distinct players were only tracked from MoC4 on
+    const uniquePlayers = document.getElementById('uniquePlayers');
+    uniquePlayers.textContent = players < 0 ? 'Nicht erfasst' : players;
+    uniquePlayers.classList.toggle('empty', players < 0);
+    document.getElementById('uniquePlayersNote').hidden = players < 0 || players >= total;
 
     // mark current project in the project navigation
     document.querySelectorAll('#projectLinks a').forEach(link => {
