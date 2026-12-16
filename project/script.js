@@ -20,14 +20,14 @@ function checkHash() {
     project = found;
 
     // logo, title, download link
-    document.getElementById('logoImg').src = `../assets/logos/${project.id}.png`;
+    document.getElementById('logoImg').src = `../assets/logos/${project.id}-512.webp`;
     document.getElementById('title').textContent = project.name;
     document.title = `${project.name} – Masters of Crafters`;
     document.getElementById('downloadButton').href = project.download;
 
     // background image
     const bgScreenshot = Math.floor(Math.random() * project.numScreenshots) + 1;
-    document.getElementById('backgroundImage').style.backgroundImage = `url(../assets/screenshots/${project.id}/${bgScreenshot}.webp)`;
+    document.getElementById('backgroundImage').style.backgroundImage = `url(../assets/screenshots/${project.id}/small/${bgScreenshot}.webp)`;
 
     // screenshot slider (start at the first screenshot of the project)
     screenshotN = 1;
@@ -65,5 +65,12 @@ function screenshot(direction) {
     if (screenshotN > project.numScreenshots) screenshotN = 1;
     if (screenshotN < 1) screenshotN = project.numScreenshots;
 
-    document.getElementById('screenshot').src = `../assets/screenshots/${project.id}/${screenshotN}.webp`;
+    document.getElementById('screenshot').src = screenshotUrl(screenshotN);
+
+    // preload the next screenshot so the slider feels instant
+    new Image().src = screenshotUrl(screenshotN % project.numScreenshots + 1);
+}
+
+function screenshotUrl(n) {
+    return `../assets/screenshots/${project.id}/large/${n}.webp`;
 }

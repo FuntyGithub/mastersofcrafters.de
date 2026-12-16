@@ -353,7 +353,7 @@ li span {
 }
 .seasonLogo {
     width: 33%;
-    height: fit-content;
+    height: auto;
     max-width: 210px;
     max-height: 210px;
     box-shadow: 0 0 10px var(--text-color2);

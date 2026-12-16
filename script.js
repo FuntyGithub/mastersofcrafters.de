@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function setRandomBackground() {
     const project = projects[Math.floor(Math.random() * projects.length)];
     const screenshot = Math.floor(Math.random() * project.numScreenshots) + 1;
-    document.getElementById('backgroundImage').style.backgroundImage = `url(./assets/screenshots/${project.id}/${screenshot}.webp)`;
+    document.getElementById('backgroundImage').style.backgroundImage = `url(./assets/screenshots/${project.id}/small/${screenshot}.webp)`;
 }
 
 function startCountdown() {
