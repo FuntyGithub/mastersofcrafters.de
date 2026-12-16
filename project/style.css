@@ -6,6 +6,17 @@
     transform: scale(1.1);
 }
 
+/* side margin of header + content; wider on desktop so the back button fits left of the content */
+body {
+    --gutter: 1rem;
+}
+
+@media (min-width: 1001px) {
+    body {
+        --gutter: 92px;
+    }
+}
+
 /* --- header --- */
 
 #header {
@@ -16,7 +27,8 @@
     align-items: center;
     gap: clamp(0.75rem, 2vw, 1.25rem);
     min-height: 76px;
-    padding: 0.6rem clamp(1rem, 3vw, 2rem);
+    /* same left/right edge as the content below (#index) */
+    padding: 0.6rem max(var(--gutter), calc((100% - 1400px) / 2));
     background-color: rgba(27, 27, 26, 0.8);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
@@ -24,23 +36,43 @@
 }
 
 #backLink {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
-    padding: 0.6em 0.9em;
+    width: 52px;
+    height: 52px;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-small);
     color: var(--text-color2);
-    font-weight: 700;
+    font-size: 1.4rem;
     text-decoration: none;
     transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+/* desktop: back button sits at the left edge of the window */
+@media (min-width: 1001px) {
+    #backLink {
+        position: absolute;
+        top: 50%;
+        left: 20px;
+        transform: translateY(-50%);
+    }
 }
 
 #backLink:hover {
     background-color: var(--text-color2);
     color: var(--bg-deep);
     box-shadow: var(--glow);
+}
+
+/* visually hidden, still read by screen readers */
+.backText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 #logoImg {
@@ -67,7 +99,7 @@
         "nav nav";
     align-items: start;
     gap: 1.5rem;
-    width: min(100% - 2rem, 1400px);
+    width: min(100% - 2 * var(--gutter), 1400px);
     margin: 0 auto;
     padding: clamp(1rem, 3vw, 2rem) 0 4rem;
 }
@@ -290,23 +322,18 @@
         gap: 0.6rem;
     }
     #backLink {
-        padding: 0.6em;
-    }
-    .backText {
-        /* visually hidden, still read by screen readers */
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
+        width: 40px;
+        height: 40px;
+        font-size: 1.15rem;
     }
     #logoImg {
         width: 40px;
         height: 40px;
     }
+    body {
+        --gutter: 0.75rem;
+    }
     #index {
-        width: min(100% - 1.5rem, 1400px);
         gap: 1rem;
     }
     #details {
