@@ -1,3 +1,28 @@
+@font-face {
+    font-family: 'Roboto';
+    src: url('assets/fonts/roboto-latin-variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Font Awesome Free icons (CC BY 4.0, see attribution inside the svg files) used as mask, so they take the text color */
+.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+    vertical-align: middle;
+}
+.icon-house { --icon: url('assets/icons/house-solid.svg'); }
+.icon-info { --icon: url('assets/icons/circle-info-solid.svg'); }
+.icon-chevron-down { --icon: url('assets/icons/chevron-down-solid.svg'); }
+.icon-arrow-left { --icon: url('assets/icons/left-long-solid.svg'); }
+.icon-arrow-right { --icon: url('assets/icons/right-long-solid.svg'); }
+.icon-external { --icon: url('assets/icons/up-right-from-square-solid.svg'); }
+
 html {
     scroll-behavior: smooth;
 }

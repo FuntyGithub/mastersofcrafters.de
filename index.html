@@ -1,27 +1,29 @@
-<!-- 
-    
-👀 
-
--->
-
 <!DOCTYPE html>
 <html lang="de">
 
+<!-- 👀 -->
+
 <head>
-    <title>Masters of Crafters</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masters of Crafters</title>
 
-    <script src="script.js"></script>
-    <script src="./assets/projects.js"></script>
-    <script src="https://kit.fontawesome.com/e818a9840c.js" crossorigin="anonymous"></script>
+    <meta name="author" content="Funty#8818">
+    <meta name="description" content="Die offizielle Website für die Minecraft-Projektreihe &bdquo;Masters of Crafters&ldquo;">
+    <meta name="theme-color" content="#252525">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Masters of Crafters">
+    <meta property="og:description" content="Die offizielle Website für die Minecraft-Projektreihe &bdquo;Masters of Crafters&ldquo;">
+    <meta property="og:url" content="https://mastersofcrafters.de/">
+    <meta property="og:image" content="https://mastersofcrafters.de/assets/icon.png">
 
     <link rel="icon" href="./assets/icon.png" type="image/png">
+    <link rel="preload" href="./assets/fonts/roboto-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
-    
-    <meta name="author" content="Funty#8818" />
-    <meta name="description" content="Die offizielle Website für die Minecraft-Projektreihe &bdquo;Masters of Crafters&ldquo;" />
-    <meta name="keywords" content="Funty, Funty#8818, Masters of Crafters, moc, Website, Minecraft, Projekt, reihe, offiziell" />
+
+    <script src="./assets/projects.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 
 <body class="darkmode">
@@ -43,7 +45,7 @@
     </div>
 
     <div id="scrollHint" onclick="scrollHint()">
-        <i class="fas fa-chevron-down"></i>
+        <span class="icon icon-chevron-down" aria-hidden="true"></span>
     </div>
 
     <div id="content">
@@ -76,8 +78,6 @@
                         Teilnehmer: <span class="title">89</span><br>
                     </p>
                 </div>
-                <!-- <button class="button" onclick="window.location.pathname = './project#moc4'">Mehr Infos</button> -->
-                <!-- <button class="button" onclick="window.location = 'https://discord.gg/nnbpANhWwz'">Join Discord</button> -->
             </a>
 
             <a class="seasonContainer" id="season3" href="./project/#moc3" title="Klicke für mehr Infos zu Masters of Crafters 3">
@@ -91,7 +91,6 @@
                         Teilnehmer: <span class="title">95</span><br>
                     </p>
                 </div>
-                <!-- <button class="button" onclick="window.location.pathname = './project#moc3'">Mehr Infos</button> -->
             </a>
             
             <a class="seasonContainer" id="season2" href="./project/#moc2" title="Klicke für mehr Infos zu Masters of Crafters 2">
@@ -106,7 +105,6 @@
                         Teilnehmer: <span class="title">96</span><br>
                     </p>
                 </div>
-                <!-- <button class="button" onclick="window.location.pathname = './project#moc2'">Mehr Infos</button> -->
             </a>
 
             <a class="seasonContainer" id="season1" href="./project/#moc1" title="Klicke für mehr Infos zu Masters of Crafters 1">
@@ -121,7 +119,6 @@
                         Teilnehmer: <span class="title">67</span><br>
                     </p>
                 </div>
-                <!-- <button class="button" onclick="window.location.pathname = './project#moc1'">Mehr Infos</button> -->
             </a>
 
         </div>
@@ -130,9 +127,9 @@
 
 
     <div id="navbar">
-            <a title="Home" class="navItem" onclick="navClick(this)" href="#"><i class="fas fa-home"></i></a>
+            <a title="Home" class="navItem" onclick="navClick(this)" href="#"><span class="icon icon-house" aria-hidden="true"></span></a>
             
-            <a title="Info" class="navItem" onclick="navClick(this)" href="#infoDiv"><i class="fas fa-info-circle"></i></a>
+            <a title="Info" class="navItem" onclick="navClick(this)" href="#infoDiv"><span class="icon icon-info" aria-hidden="true"></span></a>
             
         <div id="navSeasons"> 
                 <a title="Masters of Crafters 4" class="navItem" onclick="navClick(this)" href="#season4"><img src="./assets/logos/moc4.png" alt="moc4" ></a>
